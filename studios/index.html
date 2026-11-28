@@ -141,9 +141,13 @@
      HERO
      ============================================================ -->
 <section class="hero" aria-labelledby="hero-title">
-  <!-- PLACEHOLDER IMAGE: Unsplash still. Swap for a frame from a real Gateway Studios production
-       (update the alt text too, and og:image above). -->
-  <img class="hero-img" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&amp;h=1080&amp;q=75&amp;auto=format&amp;fit=crop" width="1920" height="1080" alt="Rows of empty red seats in a dark cinema auditorium" fetchpriority="high" decoding="async">
+  <!-- Background video: drop hero.mp4 into studios/video/ (see the README there).
+       Until it exists, or when reduced motion is on, the poster still shows.
+       PLACEHOLDER POSTER: Unsplash still. Swap for a frame from a real Gateway Studios production
+       (and og:image above). -->
+  <video class="hero-img" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&amp;h=1080&amp;q=75&amp;auto=format&amp;fit=crop">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-accent-bar" aria-hidden="true"></div>
@@ -216,6 +220,20 @@
     <ul class="work-grid" id="workGrid"></ul>
     <p class="work-empty" id="workEmpty" hidden>No projects in this category yet. <a href="https://www.thegatewayltd.com/contact.html?dept=studios">Get in touch</a> to hear what we are working on.</p>
     <noscript><p class="work-noscript">Our selected work needs JavaScript to display. Please <a href="https://www.thegatewayltd.com/contact.html?dept=studios">contact us</a> and we will share it with you directly.</p></noscript>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLIENTS — logos are rendered from js/data.js by js/main.js.
+     The section stays hidden while CLIENTS is empty.
+     ============================================================ -->
+<section class="clients section-pad" id="clients" aria-labelledby="clients-title" hidden>
+  <div class="container">
+    <div class="clients-head">
+      <div class="section-kicker" data-reveal><div class="sk-line"></div><span class="sk-text">Our clients</span><div class="sk-line"></div></div>
+      <h2 class="sx-title" id="clients-title" data-reveal data-reveal-delay="100">Brands we've <em>worked with.</em></h2>
+    </div>
+    <ul class="clients-wall" id="clientsWall" data-reveal data-reveal-delay="200"></ul>
   </div>
 </section>
 

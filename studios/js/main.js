@@ -1,14 +1,15 @@
 /* ============================================================
    GATEWAY STUDIOS — BEHAVIOUR
    studios/js/main.js
-   Reads window.SITE and window.WORKS (studios/js/data.js).
-   Vanilla JS, no dependencies.
+   Reads window.SITE, window.WORKS and window.CLIENTS
+   (studios/js/data.js). Vanilla JS, no dependencies.
    ============================================================ */
 (function () {
   'use strict';
 
   var SITE = window.SITE || {};
   var WORKS = Array.isArray(window.WORKS) ? window.WORKS : [];
+  var CLIENTS = Array.isArray(window.CLIENTS) ? window.CLIENTS : [];
 
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var coarseMq = window.matchMedia('(pointer: coarse)');
@@ -535,6 +536,64 @@
   }
 
   /* ----------------------------------------------------------
+     HERO VIDEO — reduced motion: stop it and show the poster
+  ---------------------------------------------------------- */
+  function initHeroVideo() {
+    var v = $('.hero video');
+    if (!v) return;
+    function apply() {
+      if (reduced()) {
+        v.autoplay = false;
+        v.pause();
+        if (v.currentTime > 0) v.load(); // back to the poster
+      } else {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {}); // no hero.mp4 yet → poster stays
+      }
+    }
+    if (reduced()) apply();
+    onMqChange(reduceMq, apply);
+  }
+
+  function onMqChange(mq, fn) {
+    if (mq.addEventListener) mq.addEventListener('change', fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
+
+  /* ----------------------------------------------------------
+     CLIENTS — logo wall: every logo in list order, wrapping
+     into centred rows (the CSS does the layout)
+  ---------------------------------------------------------- */
+  function buildClient(c) {
+    var url = clean(c.url);
+    var li = el('li', 'client');
+    var img = document.createElement('img');
+    img.src = clean(c.logo);
+    img.alt = clean(c.name) || 'Client';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (url) {
+      var a = el('a', 'client-link');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.appendChild(img);
+      li.appendChild(a);
+    } else {
+      li.appendChild(img);
+    }
+    return li;
+  }
+
+  function initClients() {
+    var section = $('#clients'), wall = $('#clientsWall');
+    if (!section || !wall) return;
+    var list = CLIENTS.filter(function (c) { return c && clean(c.logo); });
+    section.hidden = !list.length;
+    list.forEach(function (c) { wall.appendChild(buildClient(c)); });
+  }
+
+  /* ----------------------------------------------------------
      BOOT
   ---------------------------------------------------------- */
   function init() {
@@ -543,7 +602,9 @@
     initMenu();
     initLightbox();
     initShowreel();
+    initHeroVideo();
     initWork();
+    initClients();
     initCursor();
     initReveal(document);
   }
