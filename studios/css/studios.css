@@ -143,6 +143,9 @@ nav.scrolled{border-bottom-color:var(--line);}
    ============================================================ */
 .work{background:var(--charcoal);}
 .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px;}
+.work-view-all{display:inline-flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--red);color:#fff;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:gap .2s,color .2s;}
+.work-view-all:hover{gap:17px;color:var(--red-text);}
+.work-view-all svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .work-filters{display:flex;flex-wrap:wrap;gap:8px;}
 .filter-btn{font-family:'Inter',sans-serif;background:transparent;border:1px solid var(--line);color:var(--ink-2);padding:12px 18px;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
 .filter-btn:hover{border-color:rgba(255,255,255,.45);color:#fff;}
@@ -175,6 +178,20 @@ button.work-thumb{cursor:pointer;}
 .work-logline{font-size:14px;line-height:1.65;color:var(--ink-2);}
 .work-empty,.work-noscript{font-size:15px;line-height:1.8;color:var(--ink-2);padding:32px 0;}
 .work-noscript a,.work-empty a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+
+/* ============================================================
+   PORTFOLIO PAGE
+   ============================================================ */
+.portfolio-main{padding-top:var(--nav-h);}
+.portfolio-intro{padding:76px 0 48px;background:var(--cine);border-bottom:1px solid var(--line-soft);}
+.portfolio-intro .container{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;}
+.portfolio-kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--red-text);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;}
+.portfolio-kicker::before{content:'';width:28px;height:1px;background:var(--red);}
+.portfolio-title{font-family:'Inter',sans-serif;font-size:clamp(42px,7vw,76px);font-weight:800;line-height:.98;color:#fff;}
+.portfolio-title em{color:var(--red);font-weight:300;}
+.portfolio-intro-copy{max-width:330px;font-size:14px;line-height:1.75;color:var(--ink-2);}
+.portfolio-work{padding-top:48px;}
+.portfolio-work .work-head{align-items:center;}
 
 /* ============================================================
    CLIENTS — logo wall on a light band (the only light section),
@@ -316,6 +333,9 @@ html.is-locked{overflow:hidden;}
   .hero-ctas{flex-direction:column;align-items:stretch;}
   .hero-ctas>*{width:100%;}
   .work-head{flex-direction:column;align-items:flex-start;gap:24px;}
+   .portfolio-intro{padding:48px 0 32px;}
+   .portfolio-intro .container{align-items:flex-start;flex-direction:column;gap:20px;}
+   .portfolio-intro-copy{max-width:460px;}
   .work-grid{grid-template-columns:1fr;gap:32px;}
   .svc-grid{grid-template-columns:1fr;}
   .studio-grid{grid-template-columns:1fr;}

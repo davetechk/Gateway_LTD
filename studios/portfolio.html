@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Gateway Studios</title>
+<meta name="description" content="Explore the complete Gateway Studios portfolio of documentaries, films and brand films.">
+<link rel="canonical" href="https://studios.thegatewayltd.com/portfolio.html">
+<meta name="theme-color" content="#1A1714">
+<link rel="icon" type="image/png" href="icon/icon.png">
+<link rel="apple-touch-icon" href="icon/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/studios.css">
+</head>
+<body data-work-view="all">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<div id="site">
+<nav id="navbar" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo" aria-label="Gateway Studios home">
+      <div class="logo-emblem"><img src="icon/icon.png" width="36" height="36" alt="The Gateway Ltd emblem"></div>
+      <div class="logo-wordmark">Gateway <span>Studios</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./#work">Work</a></li>
+      <li><a href="./#services">Services</a></li>
+      <li><a href="./#studio">The Studio</a></li>
+      <li><a href="https://www.thegatewayltd.com/contact.html?dept=studios">Contact</a></li>
+      <li><a href="https://www.thegatewayltd.com/" class="nav-parent-link"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L1 5l4 4M1 5h8" stroke-linecap="round" stroke-linejoin="round"/></svg>Gateway Ltd</a></li>
+      <li><a href="mailto:hello@thegatewayltd.com?subject=Project%20enquiry" class="nav-cta" data-mailto>Start a project</a></li>
+    </ul>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+  <div class="mobile-menu-header">
+    <a href="./" class="nav-logo">
+      <div class="logo-emblem"><img src="icon/icon.png" width="36" height="36" alt="The Gateway Ltd emblem"></div>
+      <div class="logo-wordmark">Gateway <span>Studios</span></div>
+    </a>
+    <button type="button" class="hamburger open" id="hamburgerClose" aria-label="Close menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu-body">
+    <div class="mob-section">
+      <div class="mob-label">Navigate</div>
+      <a class="mob-link" href="./#work">Work <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="mob-link" href="./#services">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="mob-link" href="./#studio">The Studio <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="mob-link" href="https://www.thegatewayltd.com/contact.html?dept=studios">Contact <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="mob-section">
+      <div class="mob-label">Part of the Gateway family</div>
+      <a class="mob-link" href="https://www.thegatewayltd.com/">Gateway Ltd (Parent) <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <a href="mailto:hello@thegatewayltd.com?subject=Project%20enquiry" class="mob-cta" data-mailto>Start a project</a>
+  </div>
+</div>
+
+<main class="portfolio-main" id="main" tabindex="-1">
+  <header class="portfolio-intro">
+    <div class="container">
+      <div>
+        <p class="portfolio-kicker">Gateway Studios</p>
+        <h1 class="portfolio-title">Our <em>Portfolio.</em></h1>
+      </div>
+      <p class="portfolio-intro-copy">Documentaries, films and brand stories made with care in Abuja and beyond.</p>
+    </div>
+  </header>
+
+  <section class="work portfolio-work section-pad" id="work" aria-labelledby="portfolio-work-title">
+    <div class="container">
+      <div class="work-head">
+        <h2 class="sx-title" id="portfolio-work-title">Selected <em>work.</em></h2>
+        <div class="work-filters" id="workFilters" role="group" aria-label="Filter work by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="documentary" aria-pressed="false">Documentaries</button>
+          <button type="button" class="filter-btn" data-filter="film" aria-pressed="false">Films</button>
+          <button type="button" class="filter-btn" data-filter="brand" aria-pressed="false">Brand films</button>
+        </div>
+      </div>
+      <p class="sr-only" id="workStatus" role="status" aria-live="polite"></p>
+      <ul class="work-grid" id="workGrid"></ul>
+      <p class="work-empty" id="workEmpty" hidden>No projects in this category yet. <a href="https://www.thegatewayltd.com/contact.html?dept=studios">Get in touch</a> to hear what we are working on.</p>
+      <noscript><p class="work-noscript">Our portfolio needs JavaScript to display. Please <a href="https://www.thegatewayltd.com/contact.html?dept=studios">contact us</a> and we will share it with you directly.</p></noscript>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-kicker"><span class="cta-kicker-line" aria-hidden="true"></span><span class="cta-kicker-text">Contact</span><span class="cta-kicker-line" aria-hidden="true"></span></div>
+      <h2 class="cta-title" id="cta-title">Have a <em>story</em> to tell?</h2>
+      <p class="cta-sub">Send us a note about your project and let's talk.</p>
+      <div><a href="mailto:hello@thegatewayltd.com?subject=Project%20enquiry" class="btn-primary" data-mailto>Start a project</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="icon/icon.png" width="36" height="36" alt="The Gateway Ltd emblem">
+          <div class="footer-logo-text">Gateway <span>Studios</span></div>
+        </div>
+        <a class="footer-logo-sub" href="https://www.thegatewayltd.com/">A Gateway Ltd company</a>
+        <p class="footer-tagline">Documentaries, films and brand films from Abuja.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explore</div>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="./#services">Services</a></li>
+          <li><a href="https://www.thegatewayltd.com/contact.html?dept=studios">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:hello@thegatewayltd.com?subject=Project%20enquiry" data-mailto data-email>hello@thegatewayltd.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><a href="https://maps.app.goo.gl/7uZ9m9jh6bGJCdau7" target="_blank" rel="noopener noreferrer" data-maps data-address>Suite 203A, Bahamas Plaza, Joseph Gomwalk St, Gudu, Abuja</a></li>
+        </ul>
+        <div class="footer-follow" id="socialsWrap" hidden><div class="footer-col-title">Follow us</div><div class="footer-socials" id="socials"></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 The Gateway Ltd. All rights reserved. Abuja, Nigeria.</p>
+      <a href="https://www.thegatewayltd.com/" class="footer-parent-link"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L1 5l4 4M1 5h8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Gateway Ltd</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close video" data-lb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="lb-player" id="lbPlayer"></div>
+    <div class="lb-meta"><p class="lb-cat" id="lbCat"></p><h2 class="lb-title" id="lbTitle"></h2></div>
+  </div>
+</div>
+
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

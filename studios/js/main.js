@@ -491,7 +491,9 @@
     var filters = $('#workFilters');
     if (!work.grid) return;
 
-    sortedWorks().forEach(function (w) {
+    var projects = sortedWorks();
+    if (document.body.getAttribute('data-work-view') !== 'all') projects = projects.slice(0, 6);
+    projects.forEach(function (w) {
       var card = buildCard(w);
       work.cards.push(card);
       work.grid.appendChild(card);
