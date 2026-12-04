@@ -90,7 +90,7 @@ main:focus{outline:none;}
 /* ============================================================
    HOME — HERO
    ============================================================ */
-.p-hero{background:var(--white);padding:calc(var(--nav-h) + 48px) 0 88px;overflow:hidden;}
+.p-hero{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("../IMAGES/HERO/background.jpg") center/cover no-repeat;padding:calc(var(--nav-h) + 48px) 0 88px;overflow:hidden;}
 .p-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:center;min-height:calc(100vh - var(--nav-h) - 136px);}
 .p-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px;animation:pxRise .7s .3s var(--ease) both;}
 .p-eyebrow-line{width:40px;height:1px;background:var(--red);}
